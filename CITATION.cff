@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you reference this technical record or exact verification script, please cite this repository as below."
+title: "Exact Characterization of Exponential Approximate Stabilizer Rank for Bounded-Arity Product States and Weighted Continuum Many-Body Quenches"
+authors:
+  - name: "Coglib Research Group"
+version: "1.0.0"
+date-released: "2026-12-18"
+license: CC-BY-4.0
+repository-code: "https://github.com/Hamiogian/approximate-stabilizer-rank-product-quenches"
+keywords:
+  - quantum-computing
+  - quantum-information
+  - stabilizer-rank
+  - magic-state-distillation
+  - quantum-many-body
+  - ising-model
+  - hypergraph-states
+  - matrix-product-states
+  - clifford-t
+  - stabilizer-nullity
+  - quantum-complexity
+  - arithmetic-tensor-geometry

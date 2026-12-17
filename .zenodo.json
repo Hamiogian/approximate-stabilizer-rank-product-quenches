@@ -1,0 +1,27 @@
+{
+  "title": "Exact Characterization of Exponential Approximate Stabilizer Rank for Bounded-Arity Product States and Weighted Continuum Many-Body Quenches",
+  "description": "Standalone Phase 3 technical record (29-page English PDF, LaTeX source, English Markdown, and Chinese Markdown) together with a zero-dependency pure-exact Python verification script (550 locked coverage keys, 257/257 reachable assertions). Taking the |T>^k overlap inequality of Labib and Russo (arXiv:2612.22763v1, Theorem 1) as its sole non-standard stabilizer-rank input, the paper constructs an elementary, threshold-free, tail-free reduction engine via O_24 concavity, 3-round shortened-RM(1,4) Bravyi-Kitaev 15-to-1 distillation, and 2-copy X x X weak-magic amplification with explicit constant d_0 = 2^{-23}. It establishes the exact dichotomy log_2 chi_delta = Theta(m) <=> sum Delta_j = Theta(m) for bounded-arity pure product states at any fixed delta in (0, 1), X/Z-only local magic extraction, sharp weighted continuum Ising (constant (2-sqrt(2))/16), r-body hypergraph (exact resonance lattice pi / 2^{r-1} Z), and D=2 gapped rotated-cluster ground-state lower bounds. Independently of Labib-Russo, it establishes an optimal zero-degree chord lower bound for adaptive postselected non-Clifford gate complexity with clean ancillas and partial trace, an unweighted Haar-average Choi fidelity inequality F_e >= F_0^2 / 4, and a sharp rank-vs-gate separation at theta_m = 3/sqrt(m). Attribution: Coglib Research Group (AI-generated and adversarially audited technical record; no human personal authorship is claimed; released as an open, non-peer-reviewed technical record).",
+  "upload_type": "publication",
+  "publication_type": "technicalnote",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "creators": [
+    {
+      "name": "Coglib Research Group"
+    }
+  ],
+  "keywords": [
+    "quantum-computing",
+    "quantum-information",
+    "stabilizer-rank",
+    "magic-state-distillation",
+    "quantum-many-body",
+    "ising-model",
+    "hypergraph-states",
+    "matrix-product-states",
+    "clifford-t",
+    "stabilizer-nullity",
+    "quantum-complexity",
+    "arithmetic-tensor-geometry"
+  ]
+}
