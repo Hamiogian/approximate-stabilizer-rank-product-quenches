@@ -113,14 +113,14 @@
 All theorems, proofs, counterexamples, and exact integer/cyclotomic certificates in this manuscript were derived and adversarially audited across two AI model families (Gemini 4 Neon and GPT-6.3 Astra) operating as the Coglib Research Group (no human personal authorship is claimed). This manuscript is released solely as an open, non-peer-reviewed technical record and does not compete with or claim formal peer-reviewed publication or blanket priority over concurrent literature; we warmly welcome human researchers who independently verify, reconstruct, extend, or integrate these results to bring them into formal peer-reviewed literature under their own scholarly responsibility, in accordance with journal authorship and disclosure policies (with transparent citation to this record where appropriate).
 
 \smallskip\noindent\textbf{Explicit External Input.}
-All approximate stabilizer-rank lower bounds in Theorems~\ref{thm:engine}--\ref{thm:manybody} and Corollary~\ref{cor:gate-rank} take as their \emph{sole non-standard stabilizer-rank lower-bound input} the $T$-state overlap inequality of Labib and Russo~\cite{LR26b} (Theorem~1, second sentence): for every integer $k \ge 1$ and every nonzero $v \in (\C^2)^{\otimes k}$, $\abs{\braket{T^{\otimes k}}{v}}^2 / \norm{v}_2^2 \le \chi(v)\,2^{-c_T k}$ with $c_T = 0.003403 > 17/5000$ (which itself relies on the modular approximation theorem of~\cite{OAI26b}). We do not re-certify that upstream result; our reduction engine is modular in any constant $c_T > 0$ of this form (re-selecting the Level~0 threshold $u_3$, distillation round count, and explicit gap $d_0$ accordingly). By contrast, our companion adaptive postselected non-Clifford gate lower bounds via stabilizer nullity and unweighted Haar-average Choi fidelity (Theorem~\ref{thm:gate-nullity}, Lemma~\ref{lem:noncliff-witness}, and Theorem~\ref{thm:haar-choi}) are \emph{entirely self-contained and independent of~\cite{LR26b}}.
+All approximate stabilizer-rank lower bounds in Theorems~\ref{thm:engine}--\ref{thm:manybody} and Corollary~\ref{cor:gate-rank} take as their \emph{sole non-standard stabilizer-rank lower-bound input} the $T$-state overlap inequality of Labib and Russo~\cite{LR26} (Theorem~1, second sentence): for every integer $k \ge 1$ and every nonzero $v \in (\C^2)^{\otimes k}$, $\abs{\braket{T^{\otimes k}}{v}}^2 / \norm{v}_2^2 \le \chi(v)\,2^{-c_T k}$ with $c_T = 0.003403 > 17/5000$ (which itself relies on the modular approximation theorem of~\cite{OAI26b}). We do not re-certify that upstream result; our reduction engine is modular in any constant $c_T > 0$ of this form (re-selecting the Level~0 threshold $u_3$, distillation round count, and explicit gap $d_0$ accordingly). By contrast, our companion adaptive postselected non-Clifford gate lower bounds via stabilizer nullity and unweighted Haar-average Choi fidelity (Theorem~\ref{thm:gate-nullity}, Lemma~\ref{lem:noncliff-witness}, and Theorem~\ref{thm:haar-choi}) are \emph{entirely self-contained and independent of~\cite{LR26}}.
 \end{quote}
 
 \begin{abstract}
-Recent breakthroughs in arithmetic tensor geometry established exponential approximate stabilizer-rank lower bounds for tensor powers of the canonical discrete magic states $\ket{T}^{\otimes m}$ and $\ket{\CCZ}^{\otimes m}$~\cite{LR26b}, yet left open which general heterogeneous product states and continuous-time physical many-body evolutions inherit exponential approximate rank. We establish an exact characterization for arbitrary bounded-arity pure product states and weighted continuum lower bounds for diagonal many-body quenches via a lightweight \emph{flagged tensor-powering multiplicative engine} requiring no algebraic-geometry code towers, no uniform magic gap, no minimum length threshold, and no additive error tail.
+Conditional on the $|T\rangle^{\otimes k}$ overlap inequality of Labib and Russo~\cite{LR26} (Theorem~1, resting on the unrefereed arithmetic tensor geometry preprint~\cite{OAI26b}) for all approximate stabilizer-rank lower bounds (Theorems~\ref{thm:engine}--\ref{thm:manybody} and Corollary~\ref{cor:gate-rank}), while proving our companion adaptive gate and Choi-fidelity bounds (Theorem~\ref{thm:gate-nullity}, Lemma~\ref{lem:noncliff-witness}, and Theorem~\ref{thm:haar-choi}) completely self-contained, we establish an exact characterization of exponential approximate stabilizer rank for arbitrary bounded-arity pure product states and weighted continuum lower bounds for diagonal many-body quenches via a lightweight \emph{flagged tensor-powering multiplicative engine} requiring no algebraic-geometry code towers, no uniform magic gap, no minimum length threshold, and no additive error tail.
 \begin{enumerate}
 \item \textbf{Universal Single-Qubit Multiplicative Fidelity Bound with Explicit $d_0 = 2^{-23}$ (Theorem~\ref{thm:engine}):}
-Taking only~\cite{LR26b} for $\ket{T}^{\otimes k}$ ($c_T = 0.003403$) as non-standard rank input, we combine a finite-level flagged tensor-powering induction, a concavity reduction on $O_{24}$ mapping every single-qubit pure state with stabilizer infidelity $\eta \ge 1/32$ directly to noisy $T$-error $u \le 92/1000$, \emph{three} rounds of Bravyi--Kitaev $15$-to-$1$ distillation (monotone by the exact perfect-square identity $du_{\mathrm{out}}/du = 105 s^6(1-s^8)^2/(1+15s^8)^2 \ge 0$), and $2$-copy $X\otimes X = +1$ Bell-basis amplification on $\eta \in (0, 1/32)$ to prove that for \emph{every} $m \ge 1$, \emph{every} heterogeneous sequence of pure single-qubit states $\ket{\psi_1},\dots,\ket{\psi_m}$, and \emph{every} mixed comparison state $\sigma \in \cC_R := \conv\{\ket{\phi}\bra{\phi} : \norm{\phi}_2 = 1,\, \chi(\phi) \le R\}$,
+Taking only~\cite{LR26} for $\ket{T}^{\otimes k}$ ($c_T = 0.003403$) as non-standard rank input, we combine a finite-level flagged tensor-powering induction, a concavity reduction on $O_{24}$ mapping every single-qubit pure state with stabilizer infidelity $\eta \ge 1/32$ directly to noisy $T$-error $u \le 92/1000$, \emph{three} rounds of Bravyi--Kitaev $15$-to-$1$ distillation (monotone by the exact perfect-square identity $du_{\mathrm{out}}/du = 105 s^6(1-s^8)^2/(1+15s^8)^2 \ge 0$), and $2$-copy $X\otimes X = +1$ Bell-basis amplification on $\eta \in (0, 1/32)$ to prove that for \emph{every} $m \ge 1$, \emph{every} heterogeneous sequence of pure single-qubit states $\ket{\psi_1},\dots,\ket{\psi_m}$, and \emph{every} mixed comparison state $\sigma \in \cC_R := \conv\{\ket{\phi}\bra{\phi} : \norm{\phi}_2 = 1,\, \chi(\phi) \le R\}$,
 \[
 F\!\left(\bigotimes_{j=1}^m \ket{\psi_j}\bra{\psi_j},\,\sigma\right)
 \le R\exp\!\left(-d_0 \sum_{j=1}^m \eta(\psi_j)\right),
@@ -135,9 +135,9 @@ For any finite list of pure $r_j$-qubit blocks $\ket{\phi_j}$ with $\Delta_j := 
 \]
 along with $\sum \Delta = O(1) \Rightarrow \chi_\delta = \poly(m)$ and $\sum \Delta = \omega(\log m) \Rightarrow \chi_\delta = m^{\omega(1)}$ (contrasting sharply with exact rank $\delta = 0$, where the converse fails~\cite{LZ26a}). As a local companion, Proposition~\ref{prop:xz-local} proves that single-qubit $X$ and $Z$ measurements \emph{alone} (zero $Y$ measurements) suffice to extract single-qubit magic from any pure non-stabilizer state.
 \item \textbf{Weighted Continuum Ising Quenches, Arbitrary $r$-Body Hypergraph Resonances, and Gapped 1D Area-Law Ground States (Theorem~\ref{thm:manybody}):}
-(A)~For arbitrary-graph inhomogeneous diagonal Ising evolutions with arbitrary local longitudinal fields, removing Clifford edges ($J_e \in \frac{\pi}{4}\Z$) and choosing any induced matching $M_{\mathrm{im}}$ yields $F \le R\exp(-d_0 \frac{2-\sqrt{2}}{16}\sum_{e\in M_{\mathrm{im}}}\sin^2(2\dist(J_e, \frac{\pi}{4}\Z)))$ (with an asymptotically sharp two-qubit extraction coefficient $\frac{2-\sqrt{2}}{16}$), accompanied by an explicit $K_{2k}$ exact-rank-$\le 4$ counterexample refuting any universal replacement of induced matchings by ordinary matchings.
+(A)~For arbitrary-graph inhomogeneous diagonal Ising evolutions with arbitrary local longitudinal fields, removing Clifford edges ($J_e \in \frac{\pi}{4}\Z$) and choosing any induced matching $M_{\mathrm{im}}$ yields $F \le R\exp(-d_0 \frac{2-\sqrt{2}}{16}\sum_{e\in M_{\mathrm{im}}}\sin^2(2\dist(J_e, \frac{\pi}{4}\Z)))$ (where the coefficient $\frac{2-\sqrt{2}}{16}$ is asymptotically sharp for the single-qubit $X/Y$-measurement extraction of Lemma~\ref{lem:ising2}), accompanied by an explicit $K_{2k}$ exact-rank-$\le 4$ counterexample refuting any universal replacement of induced matchings by ordinary matchings.
 (B)~For arbitrary $r$-body ($r \ge 3$) continuous-time diagonal hypergraph quenches on a strong matching $M_{\mathrm{sm}}$, an alternating-cube phase invariant $\Phi(\phi) = e^{-i 2^r J}$ (identically $1$ on all full-support stabilizer states) yields $\Delta \ge \sin^2(2^{r-1}J)/2^{2r-1}$ and identifies the exact top-order resonance lattice $\frac{\pi}{2^{r-1}}\Z$, certified by the general identity family $H = (-1)^r J\prod_{j=1}^r(I - Z_j)$ (e.g.\ $r = 4, J = \pi/8$).
-(C)~For every $N \ge 3$ and fixed $\theta \notin \frac{\pi}{4}\Z$, the unique ground state of a $3$-local, frustration-free, gapped ($\Delta_{\mathrm{gap}} = 2$) rotated-cluster ring has a $D = 2$ periodic MPS representation (contiguous-interval entropy $\le 2$ bits, whereas alternating even/odd bipartitions on $N = 2\ell$ have exact entropy $\ell - 1$ bits, i.e.\ $3$ bits at $N = 8$) yet exponential approximate stabilizer rank via direct $\prod\CZ$ inversion across all $N$ qubits.
+(C)~For every $N \ge 3$ and fixed $\theta \notin \frac{\pi}{4}\Z$, the unique ground state of a $3$-local, frustration-free, gapped ($\Delta_{\mathrm{gap}} = 2$) rotated-cluster ring (Clifford-equivalent via a depth-$2$ $\CZ$ layer to a single-qubit product state; an immediate corollary of Theorem~\ref{thm:engine}) has a $D = 2$ periodic MPS representation (contiguous-interval entropy $\le 2$ bits, whereas alternating even/odd bipartitions on $N = 2\ell$ have exact entropy $\ell - 1$ bits, i.e.\ $3$ bits at $N = 8$) yet exponential approximate stabilizer rank via direct $\prod\CZ$ inversion across all $N$ qubits.
 \item \textbf{Adaptive Postselected Non-Clifford Gate Bounds and Unweighted Haar-Average Choi Theorem (Theorem~\ref{thm:gate-nullity} \& Theorem~\ref{thm:haar-choi}):}
 In a general adaptive model with clean stabilizer ancillas, arbitrary Clifford gates, continuous measurable classical randomness, partial trace, and arbitrary nonzero postselection probability $p_{\mathrm{acc}} > 0$ (including repeat-until-success), we establish linear non-Clifford gate-count lower bounds (for both worst-case accepted cost and conditional expected cost, including an asymptotically optimal chord bound $a\E[t\mid A] \ge F_0 L - o(1)$) both as a corollary of Theorems~\ref{thm:engine}--\ref{thm:manybody} and via a completely self-contained, \emph{Labib--Russo-free} stabilizer-nullity proof. We further prove an exact unweighted Haar-average Choi unitary lower bound ($\E[Xf] = (1 + d F_e)/(d + 1)$ and $\E[(u-X)_+] \le u^2/2 \Rightarrow F_e \ge F_0^2/4$ for $d \ge 4/F_0^2$), yielding $\Omega(m)$ non-Clifford gate bounds whenever the target Choi state satisfies a linear magic resource premise, while delineating precise scope boundaries via an $m^2$-isolated-qubit counterexample to universal tightness and a nonlinearity counterexample to naive postselected diamond norms.
 \end{enumerate}
@@ -148,12 +148,12 @@ In a general adaptive model with clean stabilizer ancillas, arbitrary Clifford g
 \section{Introduction and Landscape Positioning}
 \label{sec:intro}
 
-The approximate stabilizer rank $\chi_\delta(\psi)$ measures the minimum number of stabilizer states whose linear combination approximates a pure $n$-qubit quantum state $\ket{\psi}$ within Euclidean error $\delta$~\cite{BG16,BBCCGH19}. It governs the runtime of stabilizer-rank classical simulators and sits at the heart of quantum magic resource theory. For nearly a decade, the strongest lower bounds at constant error $\delta \in (0, 1)$ remained polynomial—reaching $\Omega(m^2/\log m)$ for $\ket{T}^{\otimes m}$~\cite{MT24,SL26}—until the late-2026 breakthroughs in Euclidean and arithmetic tensor geometry~\cite{OAI26a,OAI26b} unlocked exponential exact bounds for arbitrary heterogeneous products of pure non-stabilizer states~\cite{LZ26a} and exponential fixed-error approximate bounds for tensor powers $\ket{T}^{\otimes m}$ (and $\ket{\CCZ}^{\otimes m}$ in~\cite{LR26b})~\cite{LR26b,LD26,LZ26b}.
+The approximate stabilizer rank $\chi_\delta(\psi)$ measures the minimum number of stabilizer states whose linear combination approximates a pure $n$-qubit quantum state $\ket{\psi}$ within Euclidean error $\delta$~\cite{BSS16,BG16,BBCCGH19}. It governs the runtime of stabilizer-rank classical simulators and sits alongside magic monotones such as robustness of magic~\cite{HC17} and stabilizer extent~\cite{BBCCGH19,SRPOC21} at the heart of quantum magic resource theory. For nearly a decade, the strongest lower bounds at constant error $\delta \in (0, 1)$ remained polynomial—reaching $\Omega(m^2/\log m)$ for $\ket{T}^{\otimes m}$~\cite{MT24,SL26}—until the late-2026 breakthroughs in Euclidean and arithmetic tensor geometry~\cite{OAI26a,OAI26b} unlocked exponential exact bounds for arbitrary heterogeneous products of pure non-stabilizer states~\cite{LZ26a} and exponential fixed-error approximate bounds for tensor powers $\ket{T}^{\otimes m}$ (and $\ket{\CCZ}^{\otimes m}$ in~\cite{LR26})~\cite{LR26,LD26,LZ26b}.
 
 Yet a sharp conceptual gap persisted between discrete canonical magic powers and physical quantum many-body states:
 \begin{enumerate}
 \item \emph{Heterogeneity and vanishing magic:} When does an arbitrary sequence of bounded-arity pure product states $\bigotimes_{j=1}^m \ket{\phi_{m,j}}$—with no shared angle, no uniform distance from the stabilizer polytope, and potentially vanishing individual infidelities $\Delta_{m,j} \to 0$—have exponential approximate stabilizer rank $\log_2 \chi_\delta = \Theta(m)$?
-\item \emph{Continuum many-body physics:} Earlier applications of~\cite{LR26b} to Ising quenches and hypergraph states (including Companion Paper~I~\cite{CRGI}) were pinned to discrete Clifford-hierarchy angles such as $Jt \in \frac{2q+1}{8}\pi$ or $\frac{2q+1}{16}\pi$ with zero longitudinal fields. What governs arbitrary continuous-time inhomogeneous $2$-body and $r$-body ($r \ge 3$) diagonal quenches with arbitrary local fields, as well as gapped $1$D area-law ground states?
+\item \emph{Continuum many-body physics:} Earlier applications of~\cite{LR26} to Ising quenches and hypergraph states (including Companion Paper~I~\cite{CRGI}) were pinned to discrete Clifford-hierarchy angles such as $Jt \in \frac{2q+1}{8}\pi$ or $\frac{2q+1}{16}\pi$ with zero longitudinal fields. What governs arbitrary continuous-time inhomogeneous $2$-body and $r$-body ($r \ge 3$) diagonal quenches with arbitrary local fields, as well as gapped $1$D area-law ground states?
 \item \emph{Lightweight reduction without heavy coding machinery:} A natural approach to reducing arbitrary states to $\ket{T}^{\otimes K}$ or $\ket{\CCZ}^{\otimes K}$ is to invoke asymptotic constant-overhead algebraic-geometry (AG) magic state distillation~\cite{WHY24,GG24,Ngu24}. However, such asymptotic coding reductions import substantial algebraic-geometry machinery, operate under asymptotic block-length regimes and non-vanishing magic thresholds, and naturally carry finite-block error tails. Can we bypass asymptotic code towers completely?
 \end{enumerate}
 
@@ -173,10 +173,10 @@ Reichardt~\cite{Rei04}; BK~\cite{BK05} & General pure/mixed $1$-qubit states & M
 WHY~\cite{WHY24}; GG~\cite{GG24}; Ngu~\cite{Ngu24} & $\ket{T}, \ket{\CCZ}$ distillation & Good codes / $O(1)$ asymptotic space overhead & Paper~V \emph{eliminates} asymptotic AG code towers completely via flagged tensor-powering (zero length threshold, zero tail). \\
 SL26~\cite{SL26} & Single-qubit non-stabilizer powers & Near-quadratic approx.\ rank ($\Omega(m^2/\log m)$) & Polynomial lower bound; Paper~V gives exponential rank (linear log-rank $\log_2\chi_\delta = \Theta(m)$) dichotomy for arbitrary heterogeneous bounded-arity blocks. \\
 LZ26a~\cite{LZ26a} & Heterogeneous pure non-stabilizer products & \emph{Exact} rank ($\delta=0$, exp.\ $\approx 0.0656$) & Exponential exact lower-bound exponent; Paper~V treats fixed $\delta \in (0,1)$ where $\sum \Delta_j = \Theta(m)$ is necessary and sufficient (converse fails at $\delta=0$). \\
-LR26b~\cite{LR26b}; LD26~\cite{LD26}; LZ26b~\cite{LZ26b} & $\ket{T}^{\otimes m}$ (plus $\ket{\CCZ}^{\otimes m}$ in~\cite{LR26b}) & Fixed-error approx.\ rank ($\delta \in (0,1)$) & Paper~V takes \emph{only}~\cite{LR26b} Thm~1 for $\ket{T}^{\otimes k}$ ($c_T=0.003403$) as modular non-standard rank input. \\
+LR26~\cite{LR26}; LD26~\cite{LD26}; LZ26b~\cite{LZ26b} & $\ket{T}^{\otimes m}$ (plus $\ket{\CCZ}^{\otimes m}$ in~\cite{LR26}) & Fixed-error approx.\ rank ($\delta \in (0,1)$) & Paper~V takes \emph{only}~\cite{LR26} Thm~1 for $\ket{T}^{\otimes k}$ ($c_T=0.003403$) as modular non-standard rank input. \\
 Rya26~\cite{Rya26} & $\ket{T}^{\otimes m}$, $\ket{\CCZ}^{\otimes m}$ & Conditional $\Omega(\min(2^{cm}, \delta^{-c/a}))$ approx.\ bound & Does not yield exponential rank at fixed $\delta$; distinct regime from Paper~V. \\
 CRG~I--IV~\cite{CRGI,CRGII} & Discrete Floquet/Ising ($Jt=\frac{\pi}{8},\frac{\pi}{16}$); crossing cuts & Exact PTM/borrowed-$T$ \& discrete $\chi_\delta$ & Paper~V lifts discrete angles to full weighted continuum Ising, $r$-body hypergraphs, and gapped $1$D rings. \\
-GKW24~\cite{GKW24}; GKZ25~\cite{GKZ25}; LHCAR26~\cite{LHCAR26} & Adaptive Clifford+$T$, Toffoli, controlled-Clifford & Approx.\ $T$-count, robust nullity & Closely related gate-count methods; Paper~V gives an independent LR-free nullity proof for arbitrary postselection $p_{\mathrm{acc}}>0$ plus unweighted Haar-Choi bounds, and uses~\cite{GKW24} Thm~1.4 for repeated-copy tightness. \\
+GKW24~\cite{GKW24}; GKZ25~\cite{GKZ25}; LHCAR26~\cite{LHCAR26} & Adaptive Clifford+$T$, Toffoli, controlled-Clifford & Approx.\ $T$-count, robust nullity & Closely related gate-count methods; Paper~V gives an independent LR-free nullity proof for arbitrary postselection $p_{\mathrm{acc}}>0$ plus unweighted Haar-Choi bounds, and uses~\cite{GKW24} Thm~1.4 ($O(m+\log(1/\varepsilon))$ $T$-gates for $U^{\otimes m}$) for repeated-copy tightness. \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -188,7 +188,7 @@ Throughout this paper, $\log$ denotes $\log_2$ unless written $\ln$, Hilbert spa
 
 \begin{definition}[Stabilizer Rank, Approximate Rank, and Rank-Bounded Convex Hull]
 \label{def:stab-rank}
-An $n$-qubit \emph{stabilizer state} is a Clifford image $C\ket{0}^{\otimes n}$ (for $n=0$, the unique unit ray in $\C$, represented by $1$). For any vector $v \in (\C^2)^{\otimes n}$, its \emph{exact stabilizer rank} $\chi(v)$ is the minimum integer $R \ge 0$ such that $v = \sum_{i=1}^R \alpha_i \ket{s_i}$ with $\alpha_i \in \C$ and stabilizer states $\ket{s_i}$; in particular $\chi(0) := 0$. For a unit vector $\ket{\psi} \in (\C^2)^{\otimes n}$ and $\delta \in [0, 1)$, matching~\cite{LR26b}, the \emph{approximate stabilizer rank} is
+An $n$-qubit \emph{stabilizer state} is a Clifford image $C\ket{0}^{\otimes n}$ (for $n=0$, the unique unit ray in $\C$, represented by $1$). For any vector $v \in (\C^2)^{\otimes n}$, its \emph{exact stabilizer rank} $\chi(v)$~\cite{BSS16} is the minimum integer $R \ge 0$ such that $v = \sum_{i=1}^R \alpha_i \ket{s_i}$ with $\alpha_i \in \C$ and stabilizer states $\ket{s_i}$; in particular $\chi(0) := 0$. For a unit vector $\ket{\psi} \in (\C^2)^{\otimes n}$ and $\delta \in [0, 1)$, matching~\cite{LR26}, the \emph{approximate stabilizer rank} is
 \[
 \chi_\delta(\psi) := \min\bigl\{\chi(v) : v \in (\C^2)^{\otimes n},\ \norm{\ket{\psi} - v}_2 \le \delta\bigr\},
 \]
@@ -354,11 +354,11 @@ For $u \in [0, 1/2]$, define the dephased $T$-state
 
 \begin{lemma}[Level~0 Base Family]
 \label{lem:level0}
-Assume Labib--Russo~\cite{LR26b} Theorem~1 for $\ket{T}^{\otimes k}$ with $c_T = 0.003403 > 17/5000$. Set $u_3 := 25 \times 10^{-8} = 2.5 \times 10^{-7}$ and $d_T := 1/750$. Then the family $\cF_0 := \{\tau(u) : 0 \le u \le u_3\}$ with constant weight $w_0 := 1 - d_T = 749/750$ satisfies~\eqref{eq:P}.
+Assume Labib--Russo~\cite{LR26} Theorem~1 for $\ket{T}^{\otimes k}$ with $c_T = 0.003403 > 17/5000$. Set $u_3 := 25 \times 10^{-8} = 2.5 \times 10^{-7}$ and $d_T := 1/750$. Then the family $\cF_0 := \{\tau(u) : 0 \le u \le u_3\}$ with constant weight $w_0 := 1 - d_T = 749/750$ satisfies~\eqref{eq:P}.
 \end{lemma}
 
 \begin{proof}
-Take any finite list $\tau(u_1),\dots,\tau(u_k) \in \cF_0$ and any $\sigma \in \cC_R$. Consider the orthogonal projective measurement $\mathcal{M}$ in the $2^k$-element orthonormal basis $\{Z^e\ket{T}^{\otimes k} : e \in \F_2^k\}$ (used \emph{solely inside the proof} via CPTP monotonicity, Lemma~\ref{lem:fid-props}(2); $\mathcal{M}$ need not be a stabilizer measurement!). On the target $\rho = \bigotimes_{j=1}^k \tau(u_j)$, outcome $e$ has independent Bernoulli probability $p_e = \prod_{j=1}^k (1 - u_j)^{1-e_j} u_j^{e_j}$. On $\sigma = \sum_a \lambda_a \ket{\phi_a}\bra{\phi_a} \in \cC_R$, because $Z^e$ is a Clifford operator, $\chi(Z^e \phi_a) = \chi(\phi_a) \le R$, so~\cite{LR26b} Theorem~1 (second sentence) gives $\abs{\bra{T^{\otimes k}} Z^e \ket{\phi_a}}^2 \le R\,2^{-c_T k}$ for every $a$ and every $e$, whence $q_e := \bra{T^{\otimes k}} Z^e \sigma Z^e \ket{T^{\otimes k}} \le R\,2^{-c_T k}$ by linearity. By Lemma~\ref{lem:fid-props}(2)--(3),
+Take any finite list $\tau(u_1),\dots,\tau(u_k) \in \cF_0$ and any $\sigma \in \cC_R$. Consider the orthogonal projective measurement $\mathcal{M}$ in the $2^k$-element orthonormal basis $\{Z^e\ket{T}^{\otimes k} : e \in \F_2^k\}$ (used \emph{solely inside the proof} via CPTP monotonicity, Lemma~\ref{lem:fid-props}(2); $\mathcal{M}$ need not be a stabilizer measurement!). On the target $\rho = \bigotimes_{j=1}^k \tau(u_j)$, outcome $e$ has independent Bernoulli probability $p_e = \prod_{j=1}^k (1 - u_j)^{1-e_j} u_j^{e_j}$. On $\sigma = \sum_a \lambda_a \ket{\phi_a}\bra{\phi_a} \in \cC_R$, because $Z^e$ is a Clifford operator, $\chi(Z^e \phi_a) = \chi(\phi_a) \le R$, so~\cite{LR26} Theorem~1 (second sentence) gives $\abs{\bra{T^{\otimes k}} Z^e \ket{\phi_a}}^2 \le R\,2^{-c_T k}$ for every $a$ and every $e$, whence $q_e := \bra{T^{\otimes k}} Z^e \sigma Z^e \ket{T^{\otimes k}} \le R\,2^{-c_T k}$ by linearity. By Lemma~\ref{lem:fid-props}(2)--(3),
 \begin{align*}
 F(\rho, \sigma)
 &\le \left(\sum_{e \in \F_2^k} \sqrt{p_e q_e}\right)^2
@@ -498,7 +498,7 @@ Hence the Bloch $Z$-component of $\ket{\psi'}$ satisfies $r_z' = 1 - 2\eta_{\mat
 
 \begin{theorem}[Universal Single-Qubit Multiplicative Fidelity Bound with $d_0 = 2^{-23}$]
 \label{thm:engine}
-Assume Labib--Russo~\cite{LR26b} Theorem~1 for $\ket{T}^{\otimes k}$ ($c_T = 0.003403$). Set $d_0 := 2^{-23} \approx 1.192 \times 10^{-7}$. For every integer $m \ge 1$, every heterogeneous sequence of pure single-qubit states $\ket{\psi_1},\dots,\ket{\psi_m}$, every $R \ge 1$, and every $\sigma \in \cC_R$,
+Assume Labib--Russo~\cite{LR26} Theorem~1 for $\ket{T}^{\otimes k}$ ($c_T = 0.003403$). Set $d_0 := 2^{-23} \approx 1.192 \times 10^{-7}$. For every integer $m \ge 1$, every heterogeneous sequence of pure single-qubit states $\ket{\psi_1},\dots,\ket{\psi_m}$, every $R \ge 1$, and every $\sigma \in \cC_R$,
 \begin{equation}
 \label{eq:thm1-main}
 F\!\left(\bigotimes_{j=1}^m \ket{\psi_j}\bra{\psi_j},\,\sigma\right)
@@ -511,6 +511,8 @@ In particular, for every $\delta \in [0, 1)$,
 \ge \frac{2^{-23}}{\ln 2}\sum_{j=1}^m \eta(\psi_j) - \log_2\!\left(\frac{1}{1 - \delta^2}\right).
 \]
 \end{theorem}
+
+\noindent\emph{Practical scale caveat:} Because $d_0 = 2^{-23}$, the rank lower bound in Theorem~\ref{thm:engine} becomes nontrivial ($\chi_\delta > 1$) only once $\sum_{j=1}^m \eta(\psi_j) \gtrsim 2^{23}\ln 2 \approx 5.8 \times 10^6$; our emphasis here is an elementary, coding-free, threshold-free universal rate, motivating Section~\ref{sec:open}'s open problem of sharpening $d_0$ toward $c_T$.
 
 \begin{proof}
 We build a finite-level hierarchy satisfying~\eqref{eq:P} via Lemma~\ref{lem:engine-rules}(2):
@@ -542,7 +544,7 @@ Given any finite list $\ket{\psi_1},\dots,\ket{\psi_m}$, first discard any stabi
 \begin{remark}[Optimality of Linear Scaling in $\eta$, Mixed-State Extension, and Target Robustness]
 \label{rem:mixed}
 (1)~The linear-in-$\eta$ exponent in~\eqref{eq:thm1-main} cannot be improved to any power $\eta^\beta$ with $\beta < 1$ (asymptotically larger than linear near zero): the product of closest stabilizer states already achieves fidelity $\prod_j (1 - \eta_j) = \exp(-\Theta(\sum_j \eta_j))$ with rank $R = 1$.
-(2)~For \emph{mixed} single-qubit states $\rho$ whose two largest Bloch magnitudes satisfy $A + B > 1$ (so after $O_{24}$ alignment and $H$-twirling the symmetric coordinate is $x = (A+B)/2 > 1/2$, i.e., $u < (2-\sqrt{2})/4 \approx 0.14645$), finite rounds of Steane $[[7,1,3]]$ distillation ($p_{\mathrm{acc}} = (1+14x^4)/64$, $x_{\mathrm{out}} = f(x) = x^3(7+8x^4)/(1+14x^4)$, $f'(x) > 0$, $f(x) > x$ on $(1/2, 1/\sqrt{2})$, $f'(1/\sqrt{2}) = 7/9$, exact combinatorics certified in \texttt{verify\_paper5\_approximate\_rank.py}) push each fixed $x > 1/2$ above $1/\sqrt{3}$ ($u \le u_0$) in finitely many rounds, after which a final single-qubit Clifford $C_T = H S^\dagger H$ maps $(x, 0, x)$ into $\cF_3$ (Bloch axis $(x, x, 0)$). Ordering symmetric mixed states into layers by the number of Steane rounds needed (applying~\eqref{eq:R} with $b = 7$ layer by layer after Levels~1--3 and the $b=1$ alignment $C_T$) and then adjoining raw mixed states $\rho$ with $A + B > 1$ via $b = 1$ alignment + $H$-twirl extends~\eqref{eq:P} to all such mixed states with strictly positive weight gaps $w(\rho) < 1$. (Note that mixed states inside the $T$-type wedge $A + B \le 1 < A + B + C$ lie outside the stabilizer octahedron yet at or below the $H$-type Steane threshold $A + B = 1$—for instance, $(1/2, 1/2, 1/4)$ sits right on the threshold $x = 1/2$ where $f(x) = x$; inside the wedge, $(2/5, 2/5, 2/5)$ expands under $5$-to-$1$ $T$-type distillation~\cite{Rei04} ($x' = (10x^3 - 6x^5)/(1 + 15x^4) = 1808/4325 > 2/5$), whereas $(9/25, 9/25, 9/25)$ also lies in the wedge yet contracts ($x' = 1050489/3056500 < 9/25$), so a full characterization across the wedge remains open; also note that $1 - \max_s \bra{s}\rho\ket{s}$ is \emph{not} a valid mixed-state magic measure, as $I/2$ has value $1/2$.)
+(2)~For \emph{mixed} single-qubit states $\rho$ whose two largest Bloch magnitudes satisfy $A + B > 1$ (so after $O_{24}$ alignment and $H$-twirling the symmetric coordinate is $x = (A+B)/2 > 1/2$, i.e., $u < (2-\sqrt{2})/4 \approx 0.14645$), finite rounds of Reichardt's Steane $[[7,1,3]]$ $H$-type distillation~\cite{Rei04} ($p_{\mathrm{acc}} = (1+14x^4)/64$, $x_{\mathrm{out}} = f(x) = x^3(7+8x^4)/(1+14x^4)$, $f'(x) > 0$, $f(x) > x$ on $(1/2, 1/\sqrt{2})$, converging monotonically to the attracting fixed point $1/\sqrt{2}$ where $f'(1/\sqrt{2}) = 7/9 < 1$; exact combinatorics certified in \texttt{verify\_paper5\_approximate\_rank.py}) push each fixed $x > 1/2$ above $1/\sqrt{3}$ ($u \le u_0$) in finitely many rounds, after which a final single-qubit Clifford $C_T = H S^\dagger H$ maps $(x, 0, x)$ into $\cF_3$ (Bloch axis $(x, x, 0)$). Ordering symmetric mixed states into layers by the number of Steane rounds needed (applying~\eqref{eq:R} with $b = 7$ layer by layer after Levels~1--3 and the $b=1$ alignment $C_T$) and then adjoining raw mixed states $\rho$ with $A + B > 1$ via $b = 1$ alignment + $H$-twirl extends~\eqref{eq:P} to all such mixed states with strictly positive weight gaps $1 - w(\rho) > 0$ (note that the resulting gaps are non-uniform, vanishing as $x \downarrow 1/2$). By contrast, mixed states inside the $T$-type wedge $A + B \le 1 < A + B + C$ lie outside the stabilizer octahedron yet at or below the $H$-type Steane threshold $A + B = 1$—for instance, $(1/2, 1/2, 1/4)$ sits right on the threshold $x = 1/2$ where $f(x) = x$; inside the wedge, $(2/5, 2/5, 2/5)$ expands under the Bravyi--Kitaev $5$-to-$1$ $T$-type distillation map~\cite{BK05} ($x' = (10x^3 - 6x^5)/(1 + 15x^4) = 1808/4325 > 2/5$), whereas $(9/25, 9/25, 9/25)$ also lies in the wedge yet contracts ($x' = 1050489/3056500 < 9/25$, reflecting the bound-magic-state boundary studied by Campbell and Browne~\cite{CB10}), so a full characterization across the wedge remains open; also note that $1 - \max_s \bra{s}\rho\ket{s}$ is \emph{not} a valid mixed-state magic measure, as $I/2$ has value $1/2$.
 (3)~If an actual target $\rho_{\mathrm{act}}$ approximates an ideal target $\rho_{\mathrm{id}}$ with squared fidelity $F(\rho_{\mathrm{act}}, \rho_{\mathrm{id}}) \ge 1 - \varepsilon$, the Bures-angle triangle inequality yields $\sqrt{F(\rho_{\mathrm{act}}, \sigma)} \le \sqrt{F(\rho_{\mathrm{id}}, \sigma)} + \sqrt{\varepsilon}$, preserving constant-error rank lower bounds when $\varepsilon$ is sufficiently small; however, mixing with a constant weight $\varepsilon > 0$ of a stabilizer state (e.g.\ $(1-\varepsilon)\rho_{\mathrm{id}} + \varepsilon\ket{0^n}\bra{0^n}$) gives overlap at least $\varepsilon$ with $\cC_1$ and therefore never admits an exponentially small fidelity bound.
 \end{remark}
 
@@ -567,7 +569,7 @@ contradicting the definition of $F_{\mathrm{stab}}(\phi)$. Therefore $\eta(\tild
 
 \begin{theorem}[Phase Diagram and Exact Characterization of Exponential Approximate Stabilizer Rank]
 \label{thm:phase}
-Assume~\cite{LR26b} Theorem~1 for $\ket{T}^{\otimes k}$, and let $d_0 := 2^{-23}$.
+Assume~\cite{LR26} Theorem~1 for $\ket{T}^{\otimes k}$, and let $d_0 := 2^{-23}$.
 \begin{enumerate}
 \item \emph{Non-asymptotic universal lower bound:} For every $m \ge 1$, every list of pure blocks $\ket{\phi_1},\dots,\ket{\phi_m}$ of sizes $r_1,\dots,r_m \ge 1$ with $\Delta_j := 1 - F_{\mathrm{stab}}(\phi_j)$, every $R \ge 1$, and every $\sigma \in \cC_R$,
 \begin{equation}
@@ -601,6 +603,8 @@ In particular, $\log_2 \chi_\delta(\Psi_m) = \Theta(m) \iff A_m = \Theta(m)$.
 \end{enumerate}
 \end{theorem}
 
+\noindent\emph{Stretched-regime scope:} While Theorem~\ref{thm:phase}(3) is exact at the exponential threshold $\Theta(m)$, in the intermediate stretched regime $\log m \ll A_m \ll m$ the lower bound $\log_2 \chi_\delta(\Psi_m) = \Omega_r(A_m)$ and the Markov upper bound $\log_2 \chi_\delta(\Psi_m) = O_r\bigl((A_m/\delta^2)\log(m/A_m)\bigr)$ leave a $\log(m/A_m)$ and $\delta^{-2}$ gap.
+
 \begin{proof}
 (1)~For each $j$ in $S_+ := \{j : \Delta_j > 0\}$, apply Lemma~\ref{lem:block-extract} ($b = 1$) to $\ket{\phi_j}$; for $j \notin S_+$ ($\Delta_j = 0$), discard $\ket{\phi_j}$ via partial trace. Applying the tensor product of these $m$ independent $b=1$ physical instruments and invoking Rule~\eqref{eq:F} with Theorem~\ref{thm:engine} (since all accepted single-qubit outputs lie in $\cF_{4+T}$ for some finite $T$) yields
 \begin{align*}
@@ -618,7 +622,7 @@ Applying $\bigotimes_j C_j^\dagger$ preserves Euclidean distance and stabilizer 
 \end{proof}
 
 \begin{remark}[Sharp Contrast with Exact Stabilizer Rank $\delta = 0$]
-The converse in Theorem~\ref{thm:phase}(3) is genuinely a fixed-error ($\delta > 0$) phenomenon: at $\delta = 0$, Liu and Zhou~\cite{LZ26a} (Theorems~B--C and Proposition~A.1) prove that \emph{every} product of pure non-stabilizer states has exact rank $\ge 2^{0.0656 m}$, even when $\Delta_{m,j} = 2^{-m}$ ($m \ge 3$) and $A_m = m 2^{-m} \to 0$. Indeed, even without~\cite{LZ26a}, a simple polynomial-zero-set argument shows that generic normalized products $\bigotimes_{j=1}^m (\ket{0} + z_j\ket{1})/\sqrt{1+\abs{z_j}^2}$ with $\abs{z_j} < 2^{-m}$ attain maximal exact rank $\chi_0 = 2^m$ while $A_m \le m 4^{-m} \to 0$ (see also Lovitz--Steffan, \texttt{arXiv:2110.07781}, for earlier exact-rank product-state separations).
+The converse in Theorem~\ref{thm:phase}(3) is genuinely a fixed-error ($\delta > 0$) phenomenon: at $\delta = 0$, Liu and Zhou~\cite{LZ26a} (Theorems~B--C and Proposition~A.1) prove that \emph{every} product of pure non-stabilizer states has exact rank $\ge 2^{0.0656 m}$, even when $\Delta_{m,j} = 2^{-m}$ ($m \ge 3$) and $A_m = m 2^{-m} \to 0$. Indeed, even without~\cite{LZ26a}, a simple polynomial-zero-set argument shows that generic normalized products $\bigotimes_{j=1}^m (\ket{0} + z_j\ket{1})/\sqrt{1+\abs{z_j}^2}$ with $\abs{z_j} < 2^{-m}$ attain maximal exact rank $\chi_0 = 2^m$ while $A_m \le m 4^{-m} \to 0$ (see also Lovitz and Steffan~\cite{LS22} for earlier exact-rank product-state separations).
 \end{remark}
 
 While Lemma~\ref{lem:block-extract} uses an $r$-qubit block Clifford for quantitative efficiency, it is also natural to ask what is the minimal \emph{strictly local} measurement set that detects non-stabilizerness of an $r$-qubit state. Strengthening Reichardt's general stabilizer-operation extraction~\cite{Rei04} (Appendix~B), we prove that single-qubit $X$ and $Z$ measurements \emph{alone} suffice (zero $Y$ measurements).
@@ -657,7 +661,7 @@ p\,\eta(\tilde\psi) \ge \frac{2 - \sqrt{2}}{16}\sin^2(2\tau)
 \qquad\text{and}\qquad
 \eta(\tilde\psi) \ge \frac{3 - 2\sqrt{2}}{4}\sin^2(2\tau).
 \end{equation}
-Furthermore, both bounds are asymptotically tight: as $J = \tau \downarrow 0$ with $\alpha = \pi/8$ and $\beta = 0$, the ratios $\frac{p\,\eta(\tilde\psi)}{\frac{2-\sqrt{2}}{16}\sin^2(2\tau)}$ and $\frac{\eta(\tilde\psi)}{\frac{3-2\sqrt{2}}{4}\sin^2(2\tau)}$ both converge to $1$ across all $p \ge 1/2$ candidates.
+Furthermore, both bounds are asymptotically tight for this single-qubit $X/Y$-measurement extraction: as $J = \tau \downarrow 0$ with $\alpha = \pi/8$ and $\beta = 0$, the ratios $\frac{p\,\eta(\tilde\psi)}{\frac{2-\sqrt{2}}{16}\sin^2(2\tau)}$ and $\frac{\eta(\tilde\psi)}{\frac{3-2\sqrt{2}}{4}\sin^2(2\tau)}$ both converge to $1$ across all $p \ge 1/2$ candidates.
 \end{lemma}
 
 \begin{proof}
@@ -666,34 +670,34 @@ Projecting qubit~$1$ onto the four single-qubit stabilizer states $\ket{\gamma} 
 p &= \frac{\cos^2(\theta+J) + \cos^2(\theta-J)}{2} = \frac{1 + \cos(2\theta)\cos(2J)}{2}, \\
 p\,r_z &= \frac{\cos^2(\theta+J) - \cos^2(\theta-J)}{2} = -\frac{\sin(2\theta)\sin(2J)}{2}.
 \end{align*}
-Select $\psi := 2\theta$ among the two orthogonal values $\{2\alpha, 2\alpha+\pi/2\}$ maximizing $\abs{\sin\psi}$, so $s_\psi := \abs{\sin\psi} \ge 1/\sqrt{2} \ge c_\psi := \abs{\cos\psi}$; then shift $\psi \mapsto \psi + \pi$ if needed so that $\cos\psi\cos(2J) \ge 0$ (preserving $s_\psi$). This guarantees $p = (1 + c_\psi v)/2 \ge 1/2$, where $u := \abs{\sin 2J}$ and $v := \abs{\cos 2J}$.
+Select $\varphi := 2\theta$ among the two orthogonal values $\{2\alpha, 2\alpha+\pi/2\}$ maximizing $\abs{\sin\varphi}$, so $s_\varphi := \abs{\sin\varphi} \ge 1/\sqrt{2} \ge c_\varphi := \abs{\cos\varphi}$; then shift $\varphi \mapsto \varphi + \pi$ if needed so that $\cos\varphi\cos(2J) \ge 0$ (preserving $s_\varphi$). This guarantees $p = (1 + c_\varphi v)/2 \ge 1/2$, where $u := \abs{\sin 2J}$ and $v := \abs{\cos 2J}$.
 
 Set $s := \sin(2\tau) \in [0, 1/\sqrt{2}]$, so $\cos(2\tau) = \sqrt{1 - s^2} \ge s$. Writing $J = k\frac{\pi}{4} \pm \tau$, we have $(u, v) = (s, \sqrt{1-s^2})$ when $k$ is even and $(\sqrt{1-s^2}, s)$ when $k$ is odd; in \emph{both} cases $s \le u \le \sqrt{1 - s^2}$ and $v \le 1$. Therefore
 \[
-\abs{r_z} = \frac{s_\psi u}{1 + c_\psi v}
+\abs{r_z} = \frac{s_\varphi u}{1 + c_\varphi v}
 \ge \frac{s/\sqrt{2}}{1 + 1/\sqrt{2}} = (\sqrt{2} - 1)s,
 \qquad
 \abs{r_z} \le u \le \sqrt{1 - s^2}.
 \]
 Regardless of $\beta$ (which rotates $(r_x, r_y)$), we have $\max(\abs{r_x}, \abs{r_y}) \le \sqrt{1 - r_z^2} \le 1 - r_z^2/2$ and $\abs{r_z} \le \sqrt{1 - s^2} \le 1 - s^2/2$. In particular, $\eta(\tilde\psi) = \frac{1 - \max(\abs{r_x}, \abs{r_y}, \abs{r_z})}{2} \ge \min(r_z^2/4, s^2/4) \ge \frac{3 - 2\sqrt{2}}{4} s^2$. To obtain the sharp product bound on $p\,\eta(\tilde\psi)$, consider which axis attains $\max(\abs{r_x}, \abs{r_y}, \abs{r_z})$:
 \begin{itemize}
-\item \emph{Transverse axis dominates ($\max(\abs{r_x}, \abs{r_y}) \ge \abs{r_z}$):} Then $\eta(\tilde\psi) \ge r_z^2/4$, and because $c_\psi \in [0, 1/\sqrt{2}]$, $v \in [0, 1]$, and $u \ge s$,
+\item \emph{Transverse axis dominates ($\max(\abs{r_x}, \abs{r_y}) \ge \abs{r_z}$):} Then $\eta(\tilde\psi) \ge r_z^2/4$, and because $c_\varphi \in [0, 1/\sqrt{2}]$, $v \in [0, 1]$, and $u \ge s$,
 \[
 p\,\eta(\tilde\psi)
 \ge \frac{p\,r_z^2}{4}
-= \frac{s_\psi^2 u^2}{8(1 + c_\psi v)}
-\ge \frac{s^2}{8}\cdot\frac{1 - c_\psi^2}{1 + c_\psi}
+= \frac{s_\varphi^2 u^2}{8(1 + c_\varphi v)}
+\ge \frac{s^2}{8}\cdot\frac{1 - c_\varphi^2}{1 + c_\varphi}
 \ge \frac{s^2}{8}\cdot\frac{1/2}{1 + 1/\sqrt{2}}
 = \frac{2 - \sqrt{2}}{16}\,s^2.
 \]
 \item \emph{$Z$-axis dominates ($\abs{r_z} > \max(\abs{r_x}, \abs{r_y})$):} Then $\eta(\tilde\psi) = (1 - \abs{r_z})/2 \ge s^2/4$, and $p \ge 1/2$ gives $p\,\eta(\tilde\psi) \ge s^2/8 \ge \frac{2 - \sqrt{2}}{16}\,s^2$ (strict for all $\tau > 0$; at the Clifford endpoint $\tau = 0$, e.g.\ $J = \pi/4, \alpha = 0$ where $p = 1/2, \abs{r_z} = 1, \eta = 0$, both sides vanish identically).
 \end{itemize}
-This establishes~\eqref{eq:ising2}. At $J = \tau \downarrow 0, \alpha = \pi/8, \beta = 0$, every candidate with $p \ge 1/2$ satisfies $s_\psi = c_\psi = 1/\sqrt{2}$, $p = (1 + \cos(2\tau)/\sqrt{2})/2 \to (2+\sqrt{2})/4$, $\abs{r_z} = \sin(2\tau)/(\sqrt{2} + \cos 2\tau)$, and $r_y = 0$ (so the transverse axis dominates), giving $\eta(\tilde\psi)/\bigl(\frac{3 - 2\sqrt{2}}{4}\sin^2(2\tau)\bigr) \to 1$ and $p\,\eta(\tilde\psi)/\bigl(\frac{2 - \sqrt{2}}{16}\sin^2(2\tau)\bigr) \to 1$.
+This establishes~\eqref{eq:ising2}. At $J = \tau \downarrow 0, \alpha = \pi/8, \beta = 0$, every candidate with $p \ge 1/2$ satisfies $s_\varphi = c_\varphi = 1/\sqrt{2}$, $p = (1 + \cos(2\tau)/\sqrt{2})/2 \to (2+\sqrt{2})/4$, $\abs{r_z} = \sin(2\tau)/(\sqrt{2} + \cos 2\tau)$, and $r_y = 0$ (so the transverse axis dominates), giving $\eta(\tilde\psi)/\bigl(\frac{3 - 2\sqrt{2}}{4}\sin^2(2\tau)\bigr) \to 1$ and $p\,\eta(\tilde\psi)/\bigl(\frac{2 - \sqrt{2}}{16}\sin^2(2\tau)\bigr) \to 1$.
 \end{proof}
 
 \begin{theorem}[Weighted Continuum Many-Body Quenches and Gapped 1D Ground States]
 \label{thm:manybody}
-Assume~\cite{LR26b} Theorem~1 for $\ket{T}^{\otimes k}$, and let $d_0 := 2^{-23}$.
+Assume~\cite{LR26} Theorem~1 for $\ket{T}^{\otimes k}$, and let $d_0 := 2^{-23}$.
 \begin{enumerate}
 \item \textbf{(A) Inhomogeneous $2$-Body Diagonal Ising Quenches:}
 Let $G = (V, E)$ be any finite simple graph with arbitrary edge couplings $\{J_e\}_{e \in E} \subset \R$ and arbitrary site fields $\{h_v\}_{v \in V} \subset \R$, and define
@@ -719,12 +723,12 @@ F\!\left(\ket{\Psi_{\mathrm{hyp}}}\bra{\Psi_{\mathrm{hyp}}},\,\sigma\right)
 \end{equation}
 Given only the top-order coupling $J_e$ (allowing arbitrary lower-order diagonal terms), the exact resonance obstacle is the lattice $\frac{\pi}{2^{r-1}}\Z$: for every $r \ge 3$ and $J \in \frac{\pi}{2^{r-1}}\Z$, the $r$-body Hamiltonian $H = (-1)^r J \prod_{j=1}^r(I - Z_j)$ has top-order coefficient $J_{\{1,\dots,r\}} = J$ yet its sole possibly nonzero eigenvalue is $(-1)^r 2^r J \in 2\pi\Z$, giving $e^{-i H} = I$ identically (explicitly verified at $r = 4, J = \pi/8$).
 
-\item \textbf{(C) Gapped $1$D Area-Law Ground States:}
+\item \textbf{(C) Gapped $1$D Area-Law Ground States (Clifford-Equivalent to a Product State):}
 For every integer $N \ge 3$ and $\theta \in \R$, let $U_N(\theta) := \bigl(\prod_{j=1}^N e^{-i\theta Z_j}\bigr)\bigl(\prod_{j=1}^N \CZ_{j, j+1}\bigr)$ (indices mod~$N$), and define the $3$-local, frustration-free, translation-invariant parent Hamiltonian
 \[
 H_N(\theta) := U_N(\theta)\left(-\sum_{j=1}^N X_j\right)U_N(\theta)^\dagger.
 \]
-Then $H_N(\theta)$ has exact spectrum $\{-N + 2k : 0 \le k \le N\}$ (exact spectral gap $\Delta_{\mathrm{gap}} = 2$), and its unique ground state $\ket{\Psi_N(\theta)} := U_N(\theta)\ket{+}^{\otimes N}$ satisfies:
+Then $H_N(\theta)$ has exact spectrum $\{-N + 2k : 0 \le k \le N\}$ (exact spectral gap $\Delta_{\mathrm{gap}} = 2$), and its unique ground state $\ket{\Psi_N(\theta)} := U_N(\theta)\ket{+}^{\otimes N}$—which is Clifford-equivalent via a depth-$2$ $\CZ$ layer to the single-qubit product state $(e^{-i\theta Z}\ket{+})^{\otimes N}$ and hence an immediate corollary of Theorem~\ref{thm:engine} (cf.\ extensive many-body and MPS magic studies~\cite{LOH22,HP23})—satisfies:
 \begin{itemize}
 \item[(i)] For every $R \ge 1$ and $\sigma \in \cC_R$,
 \[
@@ -749,12 +753,19 @@ For the $K_{2k}$ counterexample ($N = 2k, J = \pi/8, h = 0$): on any bitstring $
 \]
 Because $\sum_{x \in \F_2^r} (-1)^{\abs{x}}\prod_{j \in S}(1 - 2x_j) = 0$ for every proper subset $S \subsetneq [r]$ and equals $2^r$ for $S = [r]$, all lower-order interactions cancel identically, giving $\Phi(\phi_{e,z}) = e^{-i 2^r J_e}$.
 
-We claim $\Phi(\ket{s}) = 1$ for every full-support $r$-qubit stabilizer state $\ket{s} = 2^{-r/2}\sum_{x \in \F_2^r} v_x\ket{x}$ ($r \ge 3$). Indeed, full support implies the stabilizer group contains no nontrivial pure-$Z$ operator, so its $X$-projection is all of $\F_2^r$ and there exists an $X$-type stabilizer $P_1 = \epsilon X_1 Z^b$ ($\epsilon \in \{\pm 1, \pm i\}$) acting as $v_{x \oplus e_1} = \epsilon (-1)^{b \cdot x} v_x$ for all $x \in \F_2^r$ with $x_1 = 0$. Pairing $x$ with $x \oplus e_1$ (opposite parity!) reduces $\Phi(\ket{s})$ to
+We claim $\Phi(\ket{s}) = 1$ for every full-support $r$-qubit stabilizer state $\ket{s} = 2^{-r/2}\sum_{x \in \F_2^r} v_x\ket{x}$ ($r \ge 3$). Indeed, full support implies the stabilizer group contains no nontrivial pure-$Z$ operator, so its $X$-projection is all of $\F_2^r$ and it is uniquely generated by $r$ commuting Hermitian $X$-type stabilizers $P_j = \epsilon_j X_j Z^{b^{(j)}}$ ($j = 1,\dots,r$), where commutativity makes $B_{jk} := b^{(j)}_k \in \F_2$ symmetric ($B_{jk} = B_{kj}$) and Hermiticity gives $\bar\epsilon_j (-1)^{B_{jj}} = \epsilon_j$ (so $\epsilon_j \in \{\pm 1\}$ when $B_{jj} = 0$ and $\epsilon_j \in \{\pm i\}$ when $B_{jj} = 1$). The eigenvalue equations $P_j\ket{s} = \ket{s}$ read $v_{x \oplus e_j} = \epsilon_j (-1)^{b^{(j)} \cdot x} v_x$ for all $x \in \F_2^r$ and $j \in \{1,\dots,r\}$, whose unique solution (matching the standard diagonal $\{Z, S, \CZ\}$ normal form on $\ket{+}^{\otimes r}$) is the degree-$\le 2$ phase polynomial
 \[
-\Phi(\ket{s}) = \prod_{x' \in \F_2^{r-1}} \bigl(v_{0, x'} v_{1, x'}^{-1}\bigr)^{(-1)^{\abs{x'}}}
-= \prod_{x' \in \F_2^{r-1}} \bigl(\epsilon^{-1} (-1)^{b' \cdot x'}\bigr)^{(-1)^{\abs{x'}}}.
+v_x = v_0\, i^{\ell(x) + 2 q(x)},
+\qquad
+\ell(x) := \sum_{j=1}^r a_j x_j,
+\qquad
+q(x) := \sum_{1 \le j < k \le r} B_{jk}\, x_j x_k,
 \]
-Since $r - 1 \ge 2$, $\sum_{x' \in \F_2^{r-1}} (-1)^{\abs{x'}} = 0$ and $\sum_{x' \in \F_2^{r-1}} (-1)^{\abs{x'}} x'_j = 0$ for every coordinate $j \in \{2,\dots,r\}$, so every constant and linear factor cancels identically, proving $\Phi(\ket{s}) = 1$.
+where $a_j \in \{0, 1, 2, 3\}$ satisfies $i^{a_j} = \epsilon_j$ (directly verified on both $x_j = 0$ and $x_j = 1$ using $\bar\epsilon_j = \epsilon_j (-1)^{B_{jj}}$). Since $\sum_{x \in \F_2^r} (-1)^{\abs{x}} = 0$, the global phase $v_0$ cancels in $\Phi(\ket{s})$, leaving
+\[
+\Phi(\ket{s}) = i^{\sum_{x \in \F_2^r} (-1)^{\abs{x}}(\ell(x) + 2 q(x))}.
+\]
+Because $r \ge 3$, every monomial $x_j$ or $x_j x_k$ ($1 \le j < k \le r$) depends on at most $2 < r$ coordinates and therefore omits at least one coordinate $m \in \{1,\dots,r\}$; pairing $x$ with $x \oplus e_m$ (opposite parity, identical monomial value) makes the $r$-th order alternating cube sum vanish identically on every linear and quadratic monomial, proving $\Phi(\ket{s}) = i^0 = 1$.
 
 Now let $\Delta := 1 - F_{\mathrm{stab}}(\phi_{e,z})$ and $\gamma := \abs{e^{-i 2^r J_e} - 1} = 2\abs{\sin(2^{r-1} J_e)}$. For any non-full-support stabilizer state $\ket{s}$ (support size $2^k \le 2^{r-1}$), Cauchy--Schwarz gives $\abs{\braket{s}{\phi_{e,z}}}^2 \le 2^{k-r} \le 1/2$, so $1 - \abs{\braket{s}{\phi_{e,z}}}^2 \ge 1/2 \ge \gamma^2/2^{2r+1}$. For any full-support stabilizer state $\ket{s} = 2^{-r/2}\sum_x v_x\ket{x}$ (global phase chosen so $\braket{s}{\phi_{e,z}} = \sqrt{F} \ge 0$), we have $\sum_{x \in \F_2^r} \abs{u_x - v_x}^2 = 2^{r+1}(1 - \sqrt{F}) \le 2^{r+1}(1 - F)$, and telescoping the $2^r$-term unit-modulus product (using $\abs{u_x^{-1} - v_x^{-1}} = \abs{u_x - v_x}$) with Cauchy--Schwarz gives
 \[
@@ -778,7 +789,7 @@ Consider an adaptive quantum circuit starting from a clean stabilizer state (or 
 \[
 \cG \in \bigl\{\{T\},\ \{R_Z(\theta)\},\ \{R_P(\theta)\},\ \mathcal{U}_1,\ \mathcal{U}_r\bigr\}
 \]
-(where $R_Z(\theta) = e^{-i\theta Z}$, $R_P(\theta) = e^{-i\theta P}$ for arbitrary multi-qubit Pauli $P$, $\mathcal{U}_1$ is all single-qubit unitaries, and $\mathcal{U}_r$ is all $r$-qubit unitaries for fixed $r \ge 1$), and arbitrary postselection on a measurable accept event $A$ of strictly positive probability $\mu(A) > 0$. We also allow repeat-until-success (RUS) protocols that terminate almost surely in finitely many steps on $A$, as well as trace-norm limits of bounded-cost accepted states on a fixed finite output register.
+(where $R_Z(\theta) = e^{-i\theta Z}$, $R_P(\theta) = e^{-i\theta P}$ for arbitrary multi-qubit Pauli $P$, $\mathcal{U}_1$ is all single-qubit unitaries, and $\mathcal{U}_r$ is all $r$-qubit unitaries for fixed $r \ge 1$), and arbitrary postselection on a measurable accept event $A$ of strictly positive probability $\Prb(A) > 0$. We also allow repeat-until-success (RUS) protocols that terminate almost surely in finitely many steps on $A$, as well as trace-norm limits of bounded-cost accepted states on a fixed finite output register.
 
 On any terminating accepted trajectory $y \in A$ making $t(y)$ calls to $\cG$ (after virtually projecting all discarded wires in the $Z$-basis, without conditioning on those virtual outcomes), let $\ket{\phi_y}$ be the resulting normalized pure output state. Each $T$-gate can be replaced by gadgetized magic-state injection using $\ket{T}$, and the exact $2$-copy rank-$2$ decomposition
 \[
@@ -788,9 +799,9 @@ On any terminating accepted trajectory $y \in A$ making $t(y)$ calls to $\cG$ (a
 
 \begin{corollary}[Rank-Derived Adaptive Postselected Gate Lower Bound]
 \label{cor:gate-rank}
-Let $\ket{\Psi}$ be a pure target state satisfying $F(\ket{\Psi}\bra{\Psi}, \sigma) \le R\,2^{-B}$ for all $R \ge 1$ and $\sigma \in \cC_R$ (as in Theorems~\ref{thm:engine}--\ref{thm:manybody}). Suppose an adaptive postselected $\cG$-protocol with $\mu(A) > 0$ outputs a conditional state $\rho_{\mathrm{acc}} = \mu(A)^{-1}\int_A \ket{\phi_y}\bra{\phi_y}\,d\mu(y)$ satisfying $F(\ket{\Psi}\bra{\Psi}, \rho_{\mathrm{acc}}) \ge F_0 > 0$ (in particular, this holds if trace distance $D_{\mathrm{tr}}(\rho_{\mathrm{acc}}, \ket{\Psi}\bra{\Psi}) \le 1 - F_0$, since $1 - F \le D_{\mathrm{tr}}$).
+Let $\ket{\Psi}$ be a pure target state satisfying $F(\ket{\Psi}\bra{\Psi}, \sigma) \le R\,2^{-B}$ for all $R \ge 1$ and $\sigma \in \cC_R$ (as in Theorems~\ref{thm:engine}--\ref{thm:manybody}). Suppose an adaptive postselected $\cG$-protocol with $\Prb(A) > 0$ outputs a conditional state $\rho_{\mathrm{acc}} = \Prb(A)^{-1}\int_A \ket{\phi_y}\bra{\phi_y}\,d\Prb(y)$ satisfying $F(\ket{\Psi}\bra{\Psi}, \rho_{\mathrm{acc}}) \ge F_0 > 0$ (in particular, this holds if trace distance $D_{\mathrm{tr}}(\rho_{\mathrm{acc}}, \ket{\Psi}\bra{\Psi}) \le 1 - F_0$, since $1 - F \le D_{\mathrm{tr}}$).
 \begin{enumerate}
-\item \emph{Worst-case accepted trajectory cost:} If $t(y) \le t_{\max}$ for $\mu$-almost every $y \in A$, then
+\item \emph{Worst-case accepted trajectory cost:} If $t(y) \le t_{\max}$ for $\Prb$-almost every $y \in A$, then
 \[
 \kappa_{\cG}\,t_{\max} \ge B - \log_2(1/F_0) - \frac{\one_T}{2}.
 \]
@@ -804,7 +815,7 @@ Let $\ket{\Psi}$ be a pure target state satisfying $F(\ket{\Psi}\bra{\Psi}, \sig
 
 \begin{proof}
 (1)~Every accepted pure state $\ket{\phi_y}$ has $\chi(\phi_y) \le R_{\max} := 2^{\kappa_{\cG} t_{\max} + \one_T/2}$, so $\rho_{\mathrm{acc}} \in \cC_{R_{\max}}$ (which is closed in trace norm on a fixed finite output register, as the union of unit spheres of finitely many stabilizer-spanned subspaces is compact). Hence $F_0 \le F(\ket{\Psi}\bra{\Psi}, \rho_{\mathrm{acc}}) \le R_{\max} 2^{-B}$; taking $\log_2$ yields the bound.
-(2)~Split $A = A_{\le} \cup A_{>}$ according to $t(y) \le t_0$ versus $t(y) > t_0$, and let $q := \mu(A_{>})/\mu(A)$. On $A_{\le}$, every trajectory has fidelity $\le 2^{\kappa_{\cG} t_0 + \one_T/2 - B} = F_0/2$; on $A_{>}$, fidelity is $\le 1$. Thus $F_0 \le (1 - q)(F_0/2) + q$, giving $q \ge F_0/(2 - F_0)$ and $\E[t \mid A] \ge q t_0$.
+(2)~Split $A = A_{\le} \cup A_{>}$ according to $t(y) \le t_0$ versus $t(y) > t_0$, and let $\alpha := \Prb(A_{>})/\Prb(A)$. On $A_{\le}$, every trajectory has fidelity $\le 2^{\kappa_{\cG} t_0 + \one_T/2 - B} = F_0/2$; on $A_{>}$, fidelity is $\le 1$. Thus $F_0 \le (1 - \alpha)(F_0/2) + \alpha$, giving $\alpha \ge F_0/(2 - F_0)$ and $\E[t \mid A] \ge \alpha t_0$.
 \end{proof}
 
 Note that $D_{\mathrm{tr}} \le 1 - F_0$ is \emph{sufficient} rather than equivalent to $F \ge F_0$: two pure states with $F = 1/2$ have trace distance $1/\sqrt{2} > 1/2$.
@@ -812,7 +823,7 @@ Note that $D_{\mathrm{tr}} \le 1 - F_0$ is \emph{sufficient} rather than equival
 \subsection{Independent Labib--Russo-Free Gate Bound via Stabilizer Nullity}
 \label{subsec:nullity}
 
-While Corollary~\ref{cor:gate-rank} is immediate from Theorems~\ref{thm:engine}--\ref{thm:manybody}, an important conceptual distinction must be emphasized: \emph{approximate adaptive postselected non-Clifford gate lower bounds do not require~\cite{LR26b} or arithmetic tensor geometry at all}, whereas approximate stabilizer-rank lower bounds cannot be proved by stabilizer nullity (a two-term stabilizer superposition can have maximal nullity). Following the stabilizer-nullity framework of~\cite{BCHK20,GKW24,GKZ25,LHCAR26}, we give a completely self-contained, LR-free proof covering arbitrary postselection $p_{\mathrm{acc}} > 0$.
+While Corollary~\ref{cor:gate-rank} is immediate from Theorems~\ref{thm:engine}--\ref{thm:manybody}, an important conceptual distinction must be emphasized: \emph{approximate adaptive postselected non-Clifford gate lower bounds do not require~\cite{LR26} or arithmetic tensor geometry at all}, whereas approximate stabilizer-rank lower bounds cannot be proved by stabilizer nullity (a two-term stabilizer superposition can have maximal nullity). Following the stabilizer-nullity framework of~\cite{BCHK20,GKW24,GKZ25,LHCAR26}, we give a completely self-contained, LR-free proof covering arbitrary postselection $p_{\mathrm{acc}} > 0$.
 
 \begin{theorem}[Self-Contained LR-Free Adaptive Postselected Gate Bound via Nullity]
 \label{thm:gate-nullity}
@@ -858,13 +869,24 @@ F_y \le q^L + (1 - q^L)\frac{a_{\cG} t_y}{L}.
 \]
 Averaging over $y \in A$ gives $F_0 \le q^L + (1 - q^L)\frac{a_{\cG} \E[t \mid A]}{L}$, which rearranges to $a_{\cG}\E[t \mid A] \ge L \frac{(F_0 - q^L)_+}{1 - q^L}$.
 
-For heterogeneous bounded-arity blocks, Ising quenches, fixed-$r$ strong-matching hypergraph quenches, or rotated-cluster rings with fixed target fidelity $F_0 > 0$ and $m$ blocks independently extractable conditionally on every positive-probability external outcome $z$ with uniform bounds $p_{\min}, \eta_{\min} > 0$, run the extraction instrument of Lemma~\ref{lem:block-extract} (also applied to each hypergraph block conditioned on $z$) or Lemma~\ref{lem:ising2} (including the external $Z$-measurement outcome $z$, or direct $\prod\CZ$ inversion for rotated clusters), retaining the complete flag $(z, W)$ where $W \subseteq \{1,\dots,m\}$ is the set of accepted blocks. Set $M := \lfloor p_{\min} m / 2\rfloor$; assuming $M \ge 1$ (for $M = 0$, the bound reduces to the trivial lower bound $0$), on every \emph{good} flag ($\abs{W} \ge M$), deterministically keep the first $M$ accepted blocks in $W$ and discard the rest, leaving a pure product of $M$ single-qubit states each having $\max_{P \ne I}\abs{\bra{\tilde\psi}P\ket{\tilde\psi}} \le 1 - 2\eta_{\min} < 1$ (so $\mu_1 := 1 - 2\eta_{\min}$ and $q_1 := \frac{1 + \sqrt{1 - 2\eta_{\min}}}{2} < 1$); on every \emph{bad} flag ($\abs{W} < M$), bound the conditional fidelity trivially by $1$. By Hoeffding's inequality applied conditionally on each $z$, the total target probability of bad flags is at most $\varepsilon := e^{-m p_{\min}^2 / 2}$. Applying Cauchy--Schwarz across flags (Lemma~\ref{lem:fid-props}(2)--(3)) to each fine trajectory $y \in A$ gives $F_y \le q_1^{(M - a_{\cG} t_y)_+} + \varepsilon$ (and hence $F_y \le q_1^M + \varepsilon + (1 - q_1^M) a_{\cG} t_y / M$), proving both $a_{\cG} t_{\max} = \Omega(m)$ and $a_{\cG}\E[t \mid A] \ge M\frac{(F_0 - \varepsilon - q_1^M)_+}{1 - q_1^M} = \Omega(m)$ completely independently of~\cite{LR26b}.
+\medskip\noindent\emph{Heterogeneous flagged extension (LR-free).}
+For heterogeneous bounded-arity blocks, Ising quenches, fixed-$r$ strong-matching hypergraph quenches, or rotated-cluster rings with fixed target fidelity $F_0 > 0$ and $m$ blocks independently extractable conditionally on every positive-probability external outcome $z$ with uniform bounds $p_{\min}, \eta_{\min} > 0$, run the composite physical flagged instrument $\cI_{\mathrm{ext}}$ built from Lemma~\ref{lem:block-extract} (also applied to each hypergraph block conditioned on $z$) or Lemma~\ref{lem:ising2} (including the external $Z$-measurement outcome $z$, or direct $\prod\CZ$ inversion for rotated clusters), retaining the complete classical flag $f := (z, W)$ where $W \subseteq \{1,\dots,m\}$ is the set of accepted blocks. Set $M := \lfloor p_{\min} m / 2\rfloor$ (assuming $M \ge 1$; for $M = 0$ the bound is trivially $0$). On every \emph{good} flag ($\abs{W} \ge M$), deterministically retain the first $M$ accepted blocks in $W$ and discard the rest, leaving a pure product of $M$ single-qubit states each with $\max_{P \ne I}\abs{\bra{\tilde\psi}P\ket{\tilde\psi}} \le 1 - 2\eta_{\min} < 1$ (so $\mu_1 := 1 - 2\eta_{\min}$ and $q_1 := \frac{1 + \sqrt{1 - 2\eta_{\min}}}{2} < 1$); on every \emph{bad} flag ($\abs{W} < M$), discard all remaining qubits and bound the conditional fidelity trivially by $F_f \le 1$. Conditioned on each fixed external outcome $z$, the per-block acceptance indicators $\one[j \in W]$ ($j = 1,\dots,m$) are mutually independent Bernoulli random variables with success probabilities $p_{j|z} \ge p_{\min}$, so Hoeffding's inequality applies conditionally on each $z$ to give $\Prb[\abs{W} < M \mid z] \le e^{-m p_{\min}^2 / 2}$, and averaging over $z$ yields $\sum_{f\ \text{bad}} p_f \le e^{-m p_{\min}^2 / 2} =: \varepsilon$. For any fixed fine trajectory $y \in A$ outputting $\ket{\phi_y}$ with $\nu(\phi_y) \le a_{\cG} t_y$, let $q_f := \Tr(\cI_{\mathrm{ext}, f}(\ket{\phi_y}\bra{\phi_y}))$ ($\sum_f q_f = 1$) and let $F_f$ be the conditional fidelity on flag $f$ whenever $p_f, q_f > 0$. By part~(1), every pure component in the normalized conditional state $\sigma_{y, f}$ still has nullity $\le a_{\cG} t_y$ (and thus at least $(M - a_{\cG} t_y)_+$ independent stabilizers on good flags), so~\eqref{eq:nullity-fid} gives $F_f \le q_1^{(M - a_{\cG} t_y)_+}$ on every good flag. By Lemma~\ref{lem:fid-props}(2)--(3) and Cauchy--Schwarz across flags $f = (z, W)$,
+\[
+F_y
+\le \left(\sum_f \sqrt{p_f q_f F_f}\right)^2
+\le \left(\sum_f q_f\right)\left(\sum_f p_f F_f\right)
+= \sum_{f\ \text{good}} p_f F_f + \sum_{f\ \text{bad}} p_f F_f
+\le q_1^{(M - a_{\cG} t_y)_+} + \varepsilon.
+\]
+Hence $F_y \le q_1^M + \varepsilon + (1 - q_1^M) a_{\cG} t_y / M$ for all $t_y \ge 0$, proving both $a_{\cG} t_{\max} = \Omega(m)$ and $a_{\cG}\E[t \mid A] \ge M\frac{(F_0 - \varepsilon - q_1^M)_+}{1 - q_1^M} = \Omega(m)$ completely independently of~\cite{LR26}.
 \end{proof}
 
 \subsection{Self-Contained Witness Lemma and Unweighted Haar-Average Choi Unitary Bound}
 \label{subsec:haar-choi}
 
 To lift state-preparation bounds to adaptive postselected \emph{unitary synthesis}, we first clarify an important modeling subtlety: when acceptance probability depends on the input state, the conditional normalized map $\rho \mapsto \mathcal{A}(\rho)/\Tr(\mathcal{A}(\rho))$ is generally \emph{nonlinear} (for instance, the Kraus filter $\diag(1, 1/2)$ fixes both $\ket{0}$ and $\ket{1}$ yet maps $I/2$ to $\diag(4/5, 1/5)$), so standard linear diamond-norm distance does not directly apply. Instead, we work cleanly with the linear trace-non-increasing CP \emph{success subchannel} $\mathcal{A}(\rho) = \sum_i A_i \rho A_i^\dagger$ (with POVM effect $M := \sum_i A_i^\dagger A_i \le I$ and average success probability $\bar{p} := \Tr(M)/d > 0$).
+
+It is classical folklore in stabilizer theory that a unitary preserves the set of stabilizer states if and only if it belongs to the Clifford group; we record a short self-contained proof below for completeness.
 
 \begin{lemma}[Self-Contained Non-Clifford Unitary Witness]
 \label{lem:noncliff-witness}
@@ -894,6 +916,7 @@ and let $F_e := \frac{1}{d^2 \bar{p}}\sum_i \abs{\Tr(W^\dagger A_i)}^2 = F\bigl(
 \label{eq:haar-exact}
 \E_{\psi \sim \mathrm{Haar}}[X(\psi)\,f(\psi)] = \frac{1 + d F_e}{d + 1}.
 \end{equation}
+(This is the input-dependent postselected, acceptance-weighted generalization of the classical trace-preserving average-gate-fidelity formula $F_{\mathrm{avg}} = (d F_e + 1)/(d + 1)$ of Horodecki--Horodecki--Horodecki~\cite{HHH99} and Nielsen~\cite{Nie02}, recovered immediately when $M = I$, so $\bar{p} = 1$ and $X \equiv 1$.)
 \item \emph{Unweighted Haar-average bound (no uniform-success assumption):} If $\E_{\psi \sim \mathrm{Haar}}[f(\psi)] \ge F_0 > 0$, then
 \begin{equation}
 \label{eq:haar-unweighted}
@@ -918,7 +941,7 @@ and let $F_e := \frac{1}{d^2 \bar{p}}\sum_i \abs{\Tr(W^\dagger A_i)}^2 = F\bigl(
 &= \frac{\sum_i (\abs{\Tr(W^\dagger A_i)}^2 + \Tr(A_i^\dagger A_i))}{d(d+1)\bar{p}}
 = \frac{1 + d F_e}{d + 1}.
 \end{align*}
-(2)~Diagonalize $M/(d\bar{p}) = \sum_{j=1}^d \mu_j \ket{e_j}\bra{e_j}$ with $\mu_j \ge 0$ and $\sum_{j=1}^d \mu_j = \Tr(M)/(d\bar{p}) = 1$, so that $X(\psi) = \frac{\bra{\psi}M\ket{\psi}}{\bar{p}} = \sum_{j=1}^d \mu_j (d\abs{\braket{e_j}{\psi}}^2)$ is a convex combination of $d$ identically distributed random variables $Y_j := d\abs{\braket{e_j}{\psi}}^2 \in [0, d]$. On the unit sphere in $\C^d$ ($d \ge 2$), the exact marginal density of $Y := d\abs{\psi_1}^2$ is $g_d(y) = \frac{d-1}{d}(1 - y/d)^{d-2} \le 1$ on $[0, d]$ (a direct Beta$(1, d-1)$ calculation). For any $u \in (0, 1]$, since $x \mapsto (u - x)_+$ is convex, Jensen's inequality gives
+(2)~Diagonalize $M/(d\bar{p}) = \sum_{j=1}^d \lambda_j \ket{e_j}\bra{e_j}$ with $\lambda_j \ge 0$ and $\sum_{j=1}^d \lambda_j = \Tr(M)/(d\bar{p}) = 1$, so that $X(\psi) = \frac{\bra{\psi}M\ket{\psi}}{\bar{p}} = \sum_{j=1}^d \lambda_j (d\abs{\braket{e_j}{\psi}}^2)$ is a convex combination of $d$ identically distributed random variables $Y_j := d\abs{\braket{e_j}{\psi}}^2 \in [0, d]$. On the unit sphere in $\C^d$ ($d \ge 2$), the exact marginal density of $Y := d\abs{\psi_1}^2$ is $g_d(y) = \frac{d-1}{d}(1 - y/d)^{d-2} \le 1$ on $[0, d]$ (a direct Beta$(1, d-1)$ calculation). For any $u \in (0, 1]$, since $x \mapsto (u - x)_+$ is convex, Jensen's inequality gives
 \[
 \E[(u - X)_+]
 \le \E[(u - Y)_+]
@@ -938,7 +961,7 @@ For $d \ge 4/F_0^2$, rearranging gives $d F_e \ge \frac{F_0^2}{2}(d + 1) - 1 \ge
 One must \emph{not} claim universal tightness of $\Omega(m)$ gate bounds across all families covered by Theorems~\ref{thm:phase}--\ref{thm:manybody}:
 \begin{itemize}
 \item \emph{Counterexample ($m^2$ isolated qubits):} Take $m$ non-resonant disjoint Ising edges together with $m^2$ isolated vertices carrying local field $h_v = \pi/8$ (producing $\ket{T}^{\otimes m^2}$). The maximum induced matching has size $\abs{M_{\mathrm{im}}} = m$, yet state preparation and unitary synthesis require $\Omega(m^2)$ non-Clifford gates. Similarly, at $F_0 = 1$ (exact synthesis), generic (almost all) continuous angles are not even reachable in finite Clifford+$T$ postselected circuits (countable reachable rays; discrete Clifford+$T$ angles such as $\pi/8$ are of course reachable).
-\item \emph{Tight subfamilies:} For fixed $r$, repeated copies $\ket{\xi}^{\otimes m}$ or $V^{\otimes m}$ (for fixed non-stabilizer $\ket{\xi}$ or non-Clifford $V$) at fixed non-trivial positive approximation error $\varepsilon > 0$ (small enough to ensure positive fidelity $F_0 > 0$) can be compiled in $O_r(m + \log(1/\varepsilon))$ $T$-gates via Gosset--Kothari--Wu~\cite{GKW24} (Theorem~1.4, decomposing $V$ into $O_r(1)$ layers of identical single-qubit rotations and CNOTs); likewise, sparse graphs with $\abs{V} + \abs{E} = O(m)$ admit $O(m)$ continuous-$R_Z$ circuits and are tight $\Theta(m)$ whenever paired with a matching $\Omega(m)$ lower bound.
+\item \emph{Tight subfamilies:} For fixed $r$, repeated copies $\ket{\xi}^{\otimes m}$ or $V^{\otimes m}$ (for fixed non-stabilizer $\ket{\xi}$ or non-Clifford $V$) at fixed positive approximation error $\varepsilon > 0$ (small enough to ensure positive fidelity $F_0 > 0$) trivially admit $O_r(m)$ circuits over continuous gate sets $\{R_Z(\theta)\}, \{R_P(\theta)\}, \mathcal{U}_1, \mathcal{U}_r$. Remarkably, the same $\Theta_r(m)$ tightness also holds for discrete Clifford+$T$ ($\cG = \{T\}$): Gosset--Kothari--Wu~\cite{GKW24} (Theorem~1.4) prove that for any fixed single-qubit unitary $U$, $U^{\otimes m}$ can be implemented to error $\varepsilon$ using $O(m + \log(1/\varepsilon))$ $T$-gates and ancillas (via Euler decomposition into layers of identical single-qubit diagonal rotations synthesized collectively by Hamming weight, strictly beating copy-by-copy $O(m\log(m/\varepsilon))$ synthesis); decomposing any fixed $r$-qubit $V$ into $O_r(1)$ layers of identical single-qubit unitaries and CNOTs yields $O_r(m + \log(1/\varepsilon))$ $T$-gates for $V^{\otimes m}$ (and hence for $\ket{\xi}^{\otimes m}$), matching our $\Omega(m)$ lower bound at fixed $\varepsilon > 0$. Likewise, sparse graphs with $\abs{V} + \abs{E} = O(m)$ admit $O(m)$ continuous-$R_Z$ circuits and are tight $\Theta(m)$ whenever paired with a matching $\Omega(m)$ lower bound.
 \end{itemize}
 \end{remark}
 
@@ -965,7 +988,7 @@ located in \texttt{code/}. The script imports only Python standard-library modul
 \begin{enumerate}
 \item \emph{Non-commuting many-body dynamics and thermal states:} Theorem~\ref{thm:manybody}(A)--(B) treats diagonal Ising and hypergraph evolutions, while Theorem~\ref{thm:manybody}(C) treats local diagonal-unitary conjugate parent Hamiltonians. Establishing exponential approximate stabilizer rank for non-commuting transverse-field Ising quenches $e^{-i t(\sum J_{uv} Z_u Z_v + g\sum X_v)}\ket{0^N}$ or finite-temperature Gibbs states remains open.
 \item \emph{Closing the constant gap:} Our explicit rate $d_0 = 2^{-23}$ is elementary and completely free of asymptotic coding machinery, yet remains far below the $\ket{T}$ exponent $c_T = 0.003403 \approx 2^{-8.2}$. Combining H\"older--R\'enyi Level~0 bounds (Remark~\ref{rem:holder}) with higher-rate $[[n, k, d]]$ distillation protocols inside Rule~\eqref{eq:R} is a direct avenue for sharpening $d_0$.
-\item \emph{Full mixed-state characterization:} Extending the exact dichotomy of Theorem~\ref{thm:phase} to arbitrary heterogeneous products of \emph{mixed} single-qubit states outside the stabilizer octahedron—especially in the $T$-type wedge $A + B \le 1 < A + B + C$—and clarifying the exact relationship with stabilizer extent and robustness of magic remain compelling open problems.
+\item \emph{Full mixed-state characterization:} Extending the exact dichotomy of Theorem~\ref{thm:phase} to arbitrary heterogeneous products of \emph{mixed} single-qubit states outside the stabilizer octahedron—especially across the $T$-type wedge $A + B \le 1 < A + B + C$ and its bound-magic boundary~\cite{CB10}—and clarifying the exact relationship with robustness of magic~\cite{HC17} and mixed-state stabilizer extent~\cite{BBCCGH19,SRPOC21} remain compelling open problems.
 \end{enumerate}
 
 \begin{thebibliography}{99}
@@ -989,6 +1012,16 @@ Phys.\ Rev.\ Lett.\ \textbf{116}, 250501 (2016), \texttt{arXiv:1601.07601}.
 S.~Bravyi and A.~Kitaev,
 \emph{Universal quantum computation with ideal Clifford gates and noisy ancillas},
 Phys.\ Rev.\ A \textbf{71}, 022316 (2005), \texttt{arXiv:quant-ph/0403025}.
+
+\bibitem{BSS16}
+S.~Bravyi, G.~Smith, and J.~A.~Smolin,
+\emph{Trading classical and quantum computational resources},
+Phys.\ Rev.\ X \textbf{6}, 021043 (2016), \texttt{arXiv:1506.01396}.
+
+\bibitem{CB10}
+E.~T.~Campbell and D.~E.~Browne,
+\emph{Bound states for magic state distillation in fault-tolerant quantum computation},
+Phys.\ Rev.\ Lett.\ \textbf{104}, 030503 (2010), \texttt{arXiv:0908.0836}.
 
 \bibitem{CRGI}
 Coglib Research Group,
@@ -1015,6 +1048,21 @@ D.~Gosset, R.~Kothari, and C.~Zhang,
 \emph{Multi-qubit Toffoli with exponentially fewer $T$ gates},
 preprint (2025), \texttt{arXiv:2510.07223}.
 
+\bibitem{HC17}
+M.~Howard and E.~T.~Campbell,
+\emph{Application of a resource theory for magic states to fault-tolerant quantum computing},
+Phys.\ Rev.\ Lett.\ \textbf{118}, 090501 (2017), \texttt{arXiv:1609.07488}.
+
+\bibitem{HHH99}
+M.~Horodecki, P.~Horodecki, and R.~Horodecki,
+\emph{General teleportation channel, singlet fraction, and quasidistillation},
+Phys.\ Rev.\ A \textbf{60}, 1888 (1999), \texttt{arXiv:quant-ph/9807091}.
+
+\bibitem{HP23}
+T.~Haug and L.~Piroli,
+\emph{Quantifying nonstabilizerness of matrix product states},
+Phys.\ Rev.\ B \textbf{107}, 035148 (2023), \texttt{arXiv:2207.13076}.
+
 \bibitem{LD26}
 Y.~Lu and X.~Ding,
 \emph{An exponential lower bound on the approximate stabilizer rank of $T$-state powers},
@@ -1025,10 +1073,20 @@ Z.~Liu, T.~Haug, Z.~Cai, L.~Aolita, and I.~Roth,
 \emph{Extensive robust magic cost of controlled-Clifford gates},
 preprint (2026), \texttt{arXiv:2612.16497v1}.
 
-\bibitem{LR26b}
+\bibitem{LOH22}
+L.~Leone, S.~F.~E.~Oliviero, and A.~Hamma,
+\emph{Stabilizer R\'enyi entropy},
+Phys.\ Rev.\ Lett.\ \textbf{128}, 050402 (2022), \texttt{arXiv:2106.12587}.
+
+\bibitem{LR26}
 F.~Labib and V.~Russo,
 \emph{Exponential lower bounds on approximate stabilizer rank from planar tensor stability},
 preprint (2026), \texttt{arXiv:2612.22763v1}.
+
+\bibitem{LS22}
+B.~Lovitz and V.~Steffan,
+\emph{New techniques for bounding stabilizer rank},
+Quantum \textbf{6}, 692 (2022), \texttt{arXiv:2110.07781}.
 
 \bibitem{LZ26a}
 Y.~Liu and H.~Zhou,
@@ -1049,6 +1107,11 @@ Proc.\ 56th ACM STOC, pp.~608--619 (2024), \texttt{arXiv:2305.10277}.
 Q.~T.~Nguyen,
 \emph{Good binary quantum codes with transversal CCZ gate},
 preprint (2024), \texttt{arXiv:2408.10140v2}.
+
+\bibitem{Nie02}
+M.~A.~Nielsen,
+\emph{A simple formula for the average gate fidelity of a quantum dynamical operation},
+Phys.\ Lett.\ A \textbf{303}, 249--252 (2002), \texttt{arXiv:quant-ph/0205035}.
 
 \bibitem{OAI26a}
 OpenAI,
@@ -1074,6 +1137,11 @@ preprint (2026), Hexagon \texttt{2612.01669v1}.
 P.~Sinha and B.~Lovitz,
 \emph{Improved bounds on stabilizer extent and Clifford rank},
 preprint (2026), \texttt{arXiv:2610.06819v1}.
+
+\bibitem{SRPOC21}
+J.~R.~Seddon, B.~Regula, H.~Pashayan, Y.~Ouyang, and E.~T.~Campbell,
+\emph{Quantifying quantum speedups: improved classical simulation from tighter magic monotones},
+PRX Quantum \textbf{2}, 010345 (2021), \texttt{arXiv:2002.06181}.
 
 \bibitem{WHY24}
 A.~Wills, M.-H.~Hsieh, and H.~Yamasaki,
